@@ -2,7 +2,7 @@ package com.shop.service;
 
 import com.shop.entity.Member;
 import com.shop.repository.MemberRepository;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -12,10 +12,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class MemberService implements UserDetailsService {
 
     private final MemberRepository memberRepository;
+
+    @Autowired
+    public MemberService(MemberRepository memberRepository) {
+        this.memberRepository = memberRepository;
+    }
 
     public Member saveMember(Member member){
         validateDuplicateMember(member);
@@ -37,7 +41,7 @@ public class MemberService implements UserDetailsService {
             throw new UsernameNotFoundException(email);
         }
 
-        return User.builder()  //UserDetails로 변경할 수 있도록 스프링 시큐리티가 User라는 클래스를 제공
+        return User.builder()
                 .username(member.getEmail())
                 .password(member.getPassword())
                 .roles(member.getRole().toString())
