@@ -12,7 +12,6 @@ import com.shop.repository.CartItemRepository;
 import com.shop.repository.CartRepository;
 import com.shop.repository.ItemRepository;
 import com.shop.repository.MemberRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.thymeleaf.util.StringUtils;
@@ -22,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class CartService {
 
@@ -31,6 +29,18 @@ public class CartService {
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
     private final OrderService orderService;
+
+    public CartService(ItemRepository itemRepository,
+                       MemberRepository memberRepository,
+                       CartRepository cartRepository,
+                       CartItemRepository cartItemRepository,
+                       OrderService orderService) {
+        this.itemRepository = itemRepository;
+        this.memberRepository = memberRepository;
+        this.cartRepository = cartRepository;
+        this.cartItemRepository = cartItemRepository;
+        this.orderService = orderService;
+    }
 
     public Long addCart(CartItemDto cartItemDto, String email){
 

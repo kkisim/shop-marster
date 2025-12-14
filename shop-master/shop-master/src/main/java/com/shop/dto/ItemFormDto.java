@@ -2,8 +2,6 @@ package com.shop.dto;
 
 import com.shop.constant.ItemSellStatus;
 import com.shop.entity.Item;
-import lombok.Getter;
-import lombok.Setter;
 import org.modelmapper.ModelMapper;
 
 import javax.validation.constraints.NotEmpty;
@@ -11,7 +9,6 @@ import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter @Setter
 public class ItemFormDto {
 
     private Long id;
@@ -42,6 +39,70 @@ public class ItemFormDto {
 
     public static ItemFormDto of(Item item){
         return modelMapper.map(item,ItemFormDto.class);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getItemNm() {
+        return itemNm;
+    }
+
+    public void setItemNm(String itemNm) {
+        this.itemNm = itemNm;
+    }
+
+    public Integer getPrice() {
+        return price;
+    }
+
+    public void setPrice(Integer price) {
+        this.price = price;
+    }
+
+    public String getItemDetail() {
+        return itemDetail;
+    }
+
+    public void setItemDetail(String itemDetail) {
+        this.itemDetail = itemDetail;
+    }
+
+    public Integer getStockNumber() {
+        return stockNumber;
+    }
+
+    public void setStockNumber(Integer stockNumber) {
+        this.stockNumber = stockNumber;
+    }
+
+    public ItemSellStatus getItemSellStatus() {
+        return itemSellStatus;
+    }
+
+    public void setItemSellStatus(ItemSellStatus itemSellStatus) {
+        this.itemSellStatus = itemSellStatus;
+    }
+
+    public List<ItemImgDto> getItemImgDtoList() {
+        return itemImgDtoList;
+    }
+
+    public void setItemImgDtoList(List<ItemImgDto> itemImgDtoList) {
+        this.itemImgDtoList = itemImgDtoList;
+    }
+
+    public List<Long> getItemImgIds() {
+        return itemImgIds;
+    }
+
+    public void setItemImgIds(List<Long> itemImgIds) {
+        this.itemImgIds = itemImgIds;
     }
 
 }

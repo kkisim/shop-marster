@@ -1,7 +1,5 @@
 package com.shop.entity;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -13,7 +11,6 @@ import java.time.LocalDateTime;
 
 @EntityListeners(value = {AuditingEntityListener.class})
 @MappedSuperclass
-@Getter @Setter
 public abstract class BaseTimeEntity {
 
     @CreatedDate
@@ -22,5 +19,21 @@ public abstract class BaseTimeEntity {
 
     @LastModifiedDate
     private LocalDateTime updateTime;
+
+    public LocalDateTime getRegTime() {
+        return regTime;
+    }
+
+    public void setRegTime(LocalDateTime regTime) {
+        this.regTime = regTime;
+    }
+
+    public LocalDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(LocalDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
 
 }

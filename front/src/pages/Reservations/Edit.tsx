@@ -12,9 +12,9 @@ export default function ReservationEdit() {
 
   useEffect(() => {
     if (id) getReservation(Number(id))
-      .then((data: ReservationDetail) => {
+      .then((data: ReservationDetail & { itemId: number }) => {
         setForm({
-          itemId: (data as any).itemId || 0,
+          itemId: data.itemId,
           pickupDateTime: data.pickupAt.replace(' ', 'T'),
           memo: data.memo,
           status: data.status

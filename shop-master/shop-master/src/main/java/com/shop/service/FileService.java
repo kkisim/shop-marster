@@ -1,6 +1,7 @@
 package com.shop.service;
 
-import lombok.extern.java.Log;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -8,8 +9,9 @@ import java.io.FileOutputStream;
 import java.util.UUID;
 
 @Service
-@Log
 public class FileService {
+
+    private static final Logger log = LoggerFactory.getLogger(FileService.class);
 
     public String uploadFile(String uploadPath, String originalFileName, byte[] fileData) throws Exception{
         UUID uuid = UUID.randomUUID();
@@ -38,4 +40,3 @@ public class FileService {
     }
 
 }
-

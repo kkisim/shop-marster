@@ -2,7 +2,6 @@ package com.shop.service;
 
 import com.shop.entity.ItemImg;
 import com.shop.repository.ItemImgRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,7 +11,6 @@ import org.thymeleaf.util.StringUtils;
 import javax.persistence.EntityNotFoundException;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class ItemImgService {
 
@@ -22,6 +20,11 @@ public class ItemImgService {
     private final ItemImgRepository itemImgRepository;
 
     private final FileService fileService;
+
+    public ItemImgService(ItemImgRepository itemImgRepository, FileService fileService) {
+        this.itemImgRepository = itemImgRepository;
+        this.fileService = fileService;
+    }
 
     public void saveItemImg(ItemImg itemImg, MultipartFile itemImgFile) throws Exception{
         String oriImgName = itemImgFile.getOriginalFilename();

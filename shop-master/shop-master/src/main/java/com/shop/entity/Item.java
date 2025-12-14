@@ -3,16 +3,11 @@ package com.shop.entity;
 import com.shop.constant.ItemSellStatus;
 import com.shop.dto.ItemFormDto;
 import com.shop.exception.OutOfStockException;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
 
 import javax.persistence.*;
 
 @Entity
 @Table(name="item")
-@Getter @Setter
-@ToString
 public class Item extends BaseEntity{
 
     @Id
@@ -56,4 +51,51 @@ public class Item extends BaseEntity{
         this.stockNumber += stockNumber;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getItemNm() {
+        return itemNm;
+    }
+
+    public void setItemNm(String itemNm) {
+        this.itemNm = itemNm;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
+
+    public int getStockNumber() {
+        return stockNumber;
+    }
+
+    public void setStockNumber(int stockNumber) {
+        this.stockNumber = stockNumber;
+    }
+
+    public String getItemDetail() {
+        return itemDetail;
+    }
+
+    public void setItemDetail(String itemDetail) {
+        this.itemDetail = itemDetail;
+    }
+
+    public ItemSellStatus getItemSellStatus() {
+        return itemSellStatus;
+    }
+
+    public void setItemSellStatus(ItemSellStatus itemSellStatus) {
+        this.itemSellStatus = itemSellStatus;
+    }
 }

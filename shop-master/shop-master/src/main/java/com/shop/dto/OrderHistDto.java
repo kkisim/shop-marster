@@ -2,14 +2,11 @@ package com.shop.dto;
 
 import com.shop.constant.OrderStatus;
 import com.shop.entity.Order;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter @Setter
 public class OrderHistDto {
 
     public OrderHistDto(Order order){
@@ -30,4 +27,35 @@ public class OrderHistDto {
         orderItemDtoList.add(orderItemDto);
     }
 
+    public Long getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
+    }
+
+    public String getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(String orderDate) {
+        this.orderDate = orderDate;
+    }
+
+    public OrderStatus getOrderStatus() {
+        return orderStatus;
+    }
+
+    public void setOrderStatus(OrderStatus orderStatus) {
+        this.orderStatus = orderStatus;
+    }
+
+    public List<OrderItemDto> getOrderItemDtoList() {
+        return orderItemDtoList;
+    }
+
+    public void setOrderItemDtoList(List<OrderItemDto> orderItemDtoList) {
+        this.orderItemDtoList = orderItemDtoList;
+    }
 }

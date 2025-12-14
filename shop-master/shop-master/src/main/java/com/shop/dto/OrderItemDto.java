@@ -1,10 +1,7 @@
 package com.shop.dto;
 
 import com.shop.entity.OrderItem;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter @Setter
 public class OrderItemDto {
 
     public OrderItemDto(OrderItem orderItem, String imgUrl){
@@ -22,4 +19,35 @@ public class OrderItemDto {
 
     private String imgUrl;  //상품 이미지 경로
 
+    public String getItemNm() {
+        return itemNm;
+    }
+
+    public void setItemNm(String itemNm) {
+        this.itemNm = itemNm;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public void setCount(int count) {
+        this.count = count;
+    }
+
+    public int getOrderPrice() {
+        return orderPrice;
+    }
+
+    public void setOrderPrice(int orderPrice) {
+        this.orderPrice = orderPrice;
+    }
+
+    public String getImgUrl() {
+        return imgUrl;
+    }
+
+    public void setImgUrl(String imgUrl) {
+        this.imgUrl = imgUrl;
+    }
 }

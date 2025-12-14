@@ -5,6 +5,8 @@ import ReservationDetail from './pages/Reservations/Detail';
 import ReservationEdit from './pages/Reservations/Edit';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import LoginModal from './components/LoginModal';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 
 function NavBar() {
   const { requireLogin } = useAuth();
@@ -38,6 +40,8 @@ function AppShell() {
           <Route path="/reservations/new" element={<ReservationForm />} />
           <Route path="/reservations/:id" element={<ReservationDetail />} />
           <Route path="/reservations/:id/edit" element={<ReservationEdit />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
         </Routes>
       </main>
       <LoginModal />

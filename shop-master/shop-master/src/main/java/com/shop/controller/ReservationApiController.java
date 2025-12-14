@@ -5,7 +5,6 @@ import com.shop.dto.ReservationFormDto;
 import com.shop.dto.ReservationIdResponse;
 import com.shop.dto.ReservationListDto;
 import com.shop.service.ReservationService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,10 +20,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservations")
-@RequiredArgsConstructor
 public class ReservationApiController {
 
     private final ReservationService reservationService;
+
+    public ReservationApiController(ReservationService reservationService) {
+        this.reservationService = reservationService;
+    }
 
     @GetMapping
     public Page<ReservationListDto> list(@RequestParam(value = "page", defaultValue = "0") int page,

@@ -8,7 +8,6 @@ import com.shop.repository.ItemImgRepository;
 import com.shop.repository.ItemRepository;
 import com.shop.repository.MemberRepository;
 import com.shop.repository.OrderRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -22,13 +21,22 @@ import java.util.List;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class OrderService {
 
     private final ItemRepository itemRepository;
     private final MemberRepository memberRepository;
     private final OrderRepository orderRepository;
     private final ItemImgRepository itemImgRepository;
+
+    public OrderService(ItemRepository itemRepository,
+                        MemberRepository memberRepository,
+                        OrderRepository orderRepository,
+                        ItemImgRepository itemImgRepository) {
+        this.itemRepository = itemRepository;
+        this.memberRepository = memberRepository;
+        this.orderRepository = orderRepository;
+        this.itemImgRepository = itemImgRepository;
+    }
 
     public Long order(OrderDto orderDto, String email){
         Item item = itemRepository.findById(orderDto.getItemId())

@@ -8,7 +8,6 @@ import com.shop.entity.Item;
 import com.shop.entity.ItemImg;
 import com.shop.repository.ItemImgRepository;
 import com.shop.repository.ItemRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -21,12 +20,19 @@ import java.util.List;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class ItemService {
 
     private final ItemRepository itemRepository;
     private final ItemImgService itemImgService;
     private final ItemImgRepository itemImgRepository;
+
+    public ItemService(ItemRepository itemRepository,
+                       ItemImgService itemImgService,
+                       ItemImgRepository itemImgRepository) {
+        this.itemRepository = itemRepository;
+        this.itemImgService = itemImgService;
+        this.itemImgRepository = itemImgRepository;
+    }
 
     public Long saveItem(ItemFormDto itemFormDto, List<MultipartFile> itemImgFileList) throws Exception{
 

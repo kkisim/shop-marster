@@ -26,8 +26,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const close = useCallback(() => setShowLogin(false), []);
 
   const goLogin = useCallback(() => {
-    const target = redirectUrl || '/members/login';
-    window.location.href = target;
+    const search = redirectUrl ? `?redirect=${encodeURIComponent(redirectUrl)}` : '';
+    window.location.href = `/login${search}`;
   }, [redirectUrl]);
 
   // axios 401 핸들러 등록
